@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.vending.mapper.PhotoMapper">
+    
+    <resultMap type="Photo" id="PhotoResult">
+        <result property="photoId"    column="photo_id"    />
+        <result property="cabinetId"    column="cabinet_id"    />
+        <result property="cabinetCode"    column="cabinet_code"    />
+        <result property="shelfImage"    column="shelf_image"    />
+        <result property="shotTime"    column="shot_time"    />
+        <result property="productCount"    column="product_count"    />
+        <result property="fillRate"    column="fill_rate"    />
+        <result property="confidence"    column="confidence"    />
+        <result property="reviewStatus"    column="review_status"    />
+        <result property="rejectReason"    column="reject_reason"    />
+        <result property="reviewer"    column="reviewer"    />
+        <result property="reviewTime"    column="review_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectPhotoVo">
+        select photo_id, cabinet_id, cabinet_code, shelf_image, shot_time, product_count, fill_rate, confidence, review_status, reject_reason, reviewer, review_time, create_by, create_time, update_by, update_time, remark from vd_photo
+    </sql>
+
+    <select id="selectPhotoList" parameterType="Photo" resultMap="PhotoResult">
+        <include refid="selectPhotoVo"/>
+        <where>  
+            <if test="cabinetCode != null  and cabinetCode != ''"> and cabinet_code like concat('%', #{cabinetCode}, '%')</if>
+            <if test="params.beginShotTime != null and params.beginShotTime != '' and params.endShotTime != null and params.endShotTime != ''"> and shot_time between #{params.beginShotTime} and #{params.endShotTime}</if>
+            <if test="params.beginFillRate != null and params.beginFillRate != '' and params.endFillRate != null and params.endFillRate != ''"> and fill_rate between #{params.beginFillRate} and #{params.endFillRate}</if>
+            <if test="params.beginConfidence != null and params.beginConfidence != '' and params.endConfidence != null and params.endConfidence != ''"> and confidence between #{params.beginConfidence} and #{params.endConfidence}</if>
+            <if test="reviewStatus != null  and reviewStatus != ''"> and review_status = #{reviewStatus}</if>
+        </where>
+        order by shot_time desc, photo_id desc
+    </select>
+    
+    <select id="selectPhotoByPhotoId" parameterType="Long" resultMap="PhotoResult">
+        <include refid="selectPhotoVo"/>
+        where photo_id = #{photoId}
+    </select>
+
+    <insert id="insertPhoto" parameterType="Photo" useGeneratedKeys="true" keyProperty="photoId">
+        insert into vd_photo
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="cabinetId != null">cabinet_id,</if>
+            <if test="cabinetCode != null and cabinetCode != ''">cabinet_code,</if>
+            <if test="shelfImage != null and shelfImage != ''">shelf_image,</if>
+            <if test="shotTime != null">shot_time,</if>
+            <if test="productCount != null">product_count,</if>
+            <if test="fillRate != null">fill_rate,</if>
+            <if test="confidence != null">confidence,</if>
+            <if test="reviewStatus != null and reviewStatus != ''">review_status,</if>
+            <if test="rejectReason != null">reject_reason,</if>
+            <if test="reviewer != null">reviewer,</if>
+            <if test="reviewTime != null">review_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="cabinetId != null">#{cabinetId},</if>
+            <if test="cabinetCode != null and cabinetCode != ''">#{cabinetCode},</if>
+            <if test="shelfImage != null and shelfImage != ''">#{shelfImage},</if>
+            <if test="shotTime != null">#{shotTime},</if>
+            <if test="productCount != null">#{productCount},</if>
+            <if test="fillRate != null">#{fillRate},</if>
+            <if test="confidence != null">#{confidence},</if>
+            <if test="reviewStatus != null and reviewStatus != ''">#{reviewStatus},</if>
+            <if test="rejectReason != null">#{rejectReason},</if>
+            <if test="reviewer != null">#{reviewer},</if>
+            <if test="reviewTime != null">#{reviewTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updatePhoto" parameterType="Photo">
+        update vd_photo
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="cabinetId != null">cabinet_id = #{cabinetId},</if>
+            <if test="cabinetCode != null and cabinetCode != ''">cabinet_code = #{cabinetCode},</if>
+            <if test="shelfImage != null and shelfImage != ''">shelf_image = #{shelfImage},</if>
+            <if test="shotTime != null">shot_time = #{shotTime},</if>
+            <if test="productCount != null">product_count = #{productCount},</if>
+            <if test="fillRate != null">fill_rate = #{fillRate},</if>
+            <if test="confidence != null">confidence = #{confidence},</if>
+            <if test="reviewStatus != null and reviewStatus != ''">review_status = #{reviewStatus},</if>
+            <if test="rejectReason != null">reject_reason = #{rejectReason},</if>
+            <if test="reviewer != null">reviewer = #{reviewer},</if>
+            <if test="reviewTime != null">review_time = #{reviewTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where photo_id = #{photoId}
+    </update>
+
+    <delete id="deletePhotoByPhotoId" parameterType="Long">
+        delete from vd_photo where photo_id = #{photoId}
+    </delete>
+
+    <delete id="deletePhotoByPhotoIds" parameterType="String">
+        delete from vd_photo where photo_id in 
+        <foreach item="photoId" collection="array" open="(" separator="," close=")">
+            #{photoId}
+        </foreach>
+    </delete>
+
+    <update id="reviewPendingPhotos">
+        update vd_photo
+        set review_status = #{reviewStatus}, reject_reason = #{rejectReason}, reviewer = #{reviewer},
+            review_time = sysdate(), update_by = #{reviewer}, update_time = sysdate()
+        where review_status = '0' and photo_id in
+        <foreach item="photoId" collection="photoIds" open="(" separator="," close=")">
+            #{photoId}
+        </foreach>
+    </update>
+</mapper>

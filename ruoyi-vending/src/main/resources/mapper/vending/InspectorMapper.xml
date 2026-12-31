@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.vending.mapper.InspectorMapper">
+    
+    <resultMap type="Inspector" id="InspectorResult">
+        <result property="inspectorId"    column="inspector_id"    />
+        <result property="inspectorCode"    column="inspector_code"    />
+        <result property="inspectorName"    column="inspector_name"    />
+        <result property="phone"    column="phone"    />
+        <result property="areaName"    column="area_name"    />
+        <result property="photoImage"    column="photo_image"    />
+        <result property="hireDate"    column="hire_date"    />
+        <result property="status"    column="status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectInspectorVo">
+        select inspector_id, inspector_code, inspector_name, phone, area_name, photo_image, hire_date, status, create_by, create_time, update_by, update_time, remark from vd_inspector
+    </sql>
+
+    <select id="selectInspectorList" parameterType="Inspector" resultMap="InspectorResult">
+        <include refid="selectInspectorVo"/>
+        <where>  
+            <if test="inspectorCode != null  and inspectorCode != ''"> and inspector_code like concat('%', #{inspectorCode}, '%')</if>
+            <if test="inspectorName != null  and inspectorName != ''"> and inspector_name like concat('%', #{inspectorName}, '%')</if>
+            <if test="phone != null  and phone != ''"> and phone like concat('%', #{phone}, '%')</if>
+            <if test="areaName != null  and areaName != ''"> and area_name = #{areaName}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectInspectorByInspectorId" parameterType="Long" resultMap="InspectorResult">
+        <include refid="selectInspectorVo"/>
+        where inspector_id = #{inspectorId}
+    </select>
+
+    <select id="selectInspectorByInspectorCode" parameterType="String" resultMap="InspectorResult">
+        <include refid="selectInspectorVo"/>
+        where inspector_code = #{inspectorCode}
+    </select>
+
+    <insert id="insertInspector" parameterType="Inspector" useGeneratedKeys="true" keyProperty="inspectorId">
+        insert into vd_inspector
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="inspectorCode != null and inspectorCode != ''">inspector_code,</if>
+            <if test="inspectorName != null and inspectorName != ''">inspector_name,</if>
+            <if test="phone != null and phone != ''">phone,</if>
+            <if test="areaName != null and areaName != ''">area_name,</if>
+            <if test="photoImage != null">photo_image,</if>
+            <if test="hireDate != null">hire_date,</if>
+            <if test="status != null and status != ''">status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="inspectorCode != null and inspectorCode != ''">#{inspectorCode},</if>
+            <if test="inspectorName != null and inspectorName != ''">#{inspectorName},</if>
+            <if test="phone != null and phone != ''">#{phone},</if>
+            <if test="areaName != null and areaName != ''">#{areaName},</if>
+            <if test="photoImage != null">#{photoImage},</if>
+            <if test="hireDate != null">#{hireDate},</if>
+            <if test="status != null and status != ''">#{status},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateInspector" parameterType="Inspector">
+        update vd_inspector
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="inspectorCode != null and inspectorCode != ''">inspector_code = #{inspectorCode},</if>
+            <if test="inspectorName != null and inspectorName != ''">inspector_name = #{inspectorName},</if>
+            <if test="phone != null and phone != ''">phone = #{phone},</if>
+            <if test="areaName != null and areaName != ''">area_name = #{areaName},</if>
+            <if test="photoImage != null">photo_image = #{photoImage},</if>
+            <if test="hireDate != null">hire_date = #{hireDate},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where inspector_id = #{inspectorId}
+    </update>
+
+    <delete id="deleteInspectorByInspectorId" parameterType="Long">
+        delete from vd_inspector where inspector_id = #{inspectorId}
+    </delete>
+
+    <delete id="deleteInspectorByInspectorIds" parameterType="String">
+        delete from vd_inspector where inspector_id in 
+        <foreach item="inspectorId" collection="array" open="(" separator="," close=")">
+            #{inspectorId}
+        </foreach>
+    </delete>
+</mapper>

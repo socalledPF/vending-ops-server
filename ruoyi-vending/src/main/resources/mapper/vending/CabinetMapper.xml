@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.vending.mapper.CabinetMapper">
+    
+    <resultMap type="Cabinet" id="CabinetResult">
+        <result property="cabinetId"    column="cabinet_id"    />
+        <result property="cabinetCode"    column="cabinet_code"    />
+        <result property="cabinetName"    column="cabinet_name"    />
+        <result property="cabinetType"    column="cabinet_type"    />
+        <result property="areaName"    column="area_name"    />
+        <result property="address"    column="address"    />
+        <result property="slotCount"    column="slot_count"    />
+        <result property="contactName"    column="contact_name"    />
+        <result property="contactPhone"    column="contact_phone"    />
+        <result property="validFrom"    column="valid_from"    />
+        <result property="validUntil"    column="valid_until"    />
+        <result property="status"    column="status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectCabinetVo">
+        select cabinet_id, cabinet_code, cabinet_name, cabinet_type, area_name, address, slot_count, contact_name, contact_phone, valid_from, valid_until, status, create_by, create_time, update_by, update_time, remark from vd_cabinet
+    </sql>
+
+    <select id="selectCabinetList" parameterType="Cabinet" resultMap="CabinetResult">
+        <include refid="selectCabinetVo"/>
+        <where>  
+            <if test="cabinetCode != null  and cabinetCode != ''"> and cabinet_code like concat('%', #{cabinetCode}, '%')</if>
+            <if test="cabinetName != null  and cabinetName != ''"> and cabinet_name like concat('%', #{cabinetName}, '%')</if>
+            <if test="cabinetType != null  and cabinetType != ''"> and cabinet_type = #{cabinetType}</if>
+            <if test="areaName != null  and areaName != ''"> and area_name = #{areaName}</if>
+            <if test="params.beginValidUntil != null and params.beginValidUntil != '' and params.endValidUntil != null and params.endValidUntil != ''"> and valid_until between #{params.beginValidUntil} and #{params.endValidUntil}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectCabinetByCabinetId" parameterType="Long" resultMap="CabinetResult">
+        <include refid="selectCabinetVo"/>
+        where cabinet_id = #{cabinetId}
+    </select>
+
+    <select id="selectCabinetByCabinetCode" parameterType="String" resultMap="CabinetResult">
+        <include refid="selectCabinetVo"/>
+        where cabinet_code = #{cabinetCode}
+    </select>
+
+    <insert id="insertCabinet" parameterType="Cabinet" useGeneratedKeys="true" keyProperty="cabinetId">
+        insert into vd_cabinet
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="cabinetCode != null and cabinetCode != ''">cabinet_code,</if>
+            <if test="cabinetName != null and cabinetName != ''">cabinet_name,</if>
+            <if test="cabinetType != null and cabinetType != ''">cabinet_type,</if>
+            <if test="areaName != null and areaName != ''">area_name,</if>
+            <if test="address != null">address,</if>
+            <if test="slotCount != null">slot_count,</if>
+            <if test="contactName != null">contact_name,</if>
+            <if test="contactPhone != null">contact_phone,</if>
+            <if test="validFrom != null">valid_from,</if>
+            <if test="validUntil != null">valid_until,</if>
+            <if test="status != null and status != ''">status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="cabinetCode != null and cabinetCode != ''">#{cabinetCode},</if>
+            <if test="cabinetName != null and cabinetName != ''">#{cabinetName},</if>
+            <if test="cabinetType != null and cabinetType != ''">#{cabinetType},</if>
+            <if test="areaName != null and areaName != ''">#{areaName},</if>
+            <if test="address != null">#{address},</if>
+            <if test="slotCount != null">#{slotCount},</if>
+            <if test="contactName != null">#{contactName},</if>
+            <if test="contactPhone != null">#{contactPhone},</if>
+            <if test="validFrom != null">#{validFrom},</if>
+            <if test="validUntil != null">#{validUntil},</if>
+            <if test="status != null and status != ''">#{status},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCabinet" parameterType="Cabinet">
+        update vd_cabinet
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="cabinetCode != null and cabinetCode != ''">cabinet_code = #{cabinetCode},</if>
+            <if test="cabinetName != null and cabinetName != ''">cabinet_name = #{cabinetName},</if>
+            <if test="cabinetType != null and cabinetType != ''">cabinet_type = #{cabinetType},</if>
+            <if test="areaName != null and areaName != ''">area_name = #{areaName},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="slotCount != null">slot_count = #{slotCount},</if>
+            <if test="contactName != null">contact_name = #{contactName},</if>
+            <if test="contactPhone != null">contact_phone = #{contactPhone},</if>
+            <if test="validFrom != null">valid_from = #{validFrom},</if>
+            <if test="validUntil != null">valid_until = #{validUntil},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where cabinet_id = #{cabinetId}
+    </update>
+
+    <delete id="deleteCabinetByCabinetId" parameterType="Long">
+        delete from vd_cabinet where cabinet_id = #{cabinetId}
+    </delete>
+
+    <delete id="deleteCabinetByCabinetIds" parameterType="String">
+        delete from vd_cabinet where cabinet_id in 
+        <foreach item="cabinetId" collection="array" open="(" separator="," close=")">
+            #{cabinetId}
+        </foreach>
+    </delete>
+</mapper>

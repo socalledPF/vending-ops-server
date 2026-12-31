@@ -1,0 +1,99 @@
+# 应用、MySQL 与 Redis。只有应用端口绑定在本机回环地址，数据库与缓存不对外。
+# 对外访问由 caddy 提供（profile: https），它负责证书并按来源 IP 放行。
+name: vending-ops
+
+services:
+  app:
+    build: .
+    image: vending-ops-server
+    restart: unless-stopped
+    depends_on:
+      mysql: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    environment:
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?}
+      TOKEN_SECRET: ${TOKEN_SECRET:?}
+      VENDING_ADMIN_PASSWORD: ${VENDING_ADMIN_PASSWORD:?}
+      VENDING_USER_PASSWORD: ${VENDING_USER_PASSWORD:?}
+    ports:
+      - '127.0.0.1:${APP_PORT:-8080}:8080'
+    volumes:
+      - uploads:/data/uploads
+      - logs:/home/ruoyi/logs
+    mem_limit: ${APP_MEMORY:-768m}
+    healthcheck:
+      # 验证码接口同时用到 Redis 与数据库里的参数
+      test:
+        - CMD
+        - bash
+        - -c
+        - exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /captchaImage HTTP/1.0\r\n\r\n' >&3 && grep -q '"code":200' <&3
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_general_ci
+      - --innodb-buffer-pool-size=128M
+      - --performance-schema=OFF
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?}
+      MYSQL_DATABASE: vending
+      MYSQL_USER: vending
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?}
+      TZ: Asia/Shanghai
+    volumes:
+      - mysql:/var/lib/mysql
+      - ./sql:/sql:ro
+      - ./deploy/init-db.sh:/docker-entrypoint-initdb.d/init-db.sh:ro
+    healthcheck:
+      # 初始化期间 MySQL 只监听 socket，用 TCP 检查才能等到脚本全部执行完
+      test: ['CMD-SHELL', 'mysqladmin ping -h 127.0.0.1 -uvending -p"$$MYSQL_PASSWORD" --silent']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+  redis:
+    image: redis:7.2-alpine
+    restart: unless-stopped
+    command: ['sh', '-c', 'exec redis-server --requirepass "$$REDISCLI_AUTH" --save 60 1']
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD:?}
+    volumes:
+      - redis:/data
+    healthcheck:
+      test: ['CMD-SHELL', 'redis-cli ping | grep -q PONG']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  caddy:
+    image: caddy:2.10-alpine
+    profiles: [https]
+    restart: unless-stopped
+    depends_on:
+      app: { condition: service_healthy }
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-}
+      SITE_TLS: ${SITE_TLS:-internal}
+      ALLOWED_IPS: ${ALLOWED_IPS:-}
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+
+volumes:
+  mysql:
+  redis:
+  uploads:
+  logs:
+  caddy:

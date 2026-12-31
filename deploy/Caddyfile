@@ -1,0 +1,24 @@
+# SITE_ADDRESS：域名，或服务器的公网 IP。
+# SITE_TLS：用域名时填邮箱，自动申请受信任的证书；用 IP 时填 internal，使用自签名证书（浏览器会提示）。
+# ALLOWED_IPS：允许访问的来源 IP 或网段，用空格分隔；其他来源直接断开连接，为空则全部断开。
+{
+	# 用 IP 访问时浏览器不发送 SNI；这个选项只在站点写了 tls 时生效
+	default_sni {$SITE_ADDRESS}
+}
+
+{$SITE_ADDRESS} {
+	tls {$SITE_TLS}
+
+	@allowed remote_ip {$ALLOWED_IPS}
+	handle @allowed {
+		handle_path /api/* {
+			reverse_proxy app:8080
+		}
+		handle {
+			respond 404
+		}
+	}
+	handle {
+		abort
+	}
+}

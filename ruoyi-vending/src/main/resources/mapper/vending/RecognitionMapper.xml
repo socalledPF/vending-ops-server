@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.vending.mapper.RecognitionMapper">
+    
+    <resultMap type="Recognition" id="RecognitionResult">
+        <result property="recognitionId"    column="recognition_id"    />
+        <result property="cabinetType"    column="cabinet_type"    />
+        <result property="minConfidence"    column="min_confidence"    />
+        <result property="overlapThreshold"    column="overlap_threshold"    />
+        <result property="minBoxSize"    column="min_box_size"    />
+        <result property="maxBoxCount"    column="max_box_count"    />
+        <result property="brightnessMin"    column="brightness_min"    />
+        <result property="brightnessMax"    column="brightness_max"    />
+        <result property="blurThreshold"    column="blur_threshold"    />
+        <result property="tiltMax"    column="tilt_max"    />
+        <result property="fillWarnRate"    column="fill_warn_rate"    />
+        <result property="fillAlertRate"    column="fill_alert_rate"    />
+        <result property="misplaceTolerance"    column="misplace_tolerance"    />
+        <result property="reviewBelow"    column="review_below"    />
+        <result property="captureInterval"    column="capture_interval"    />
+        <result property="retryTimes"    column="retry_times"    />
+        <result property="timeoutSeconds"    column="timeout_seconds"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectRecognitionVo">
+        select recognition_id, cabinet_type, min_confidence, overlap_threshold, min_box_size, max_box_count, brightness_min, brightness_max, blur_threshold, tilt_max, fill_warn_rate, fill_alert_rate, misplace_tolerance, review_below, capture_interval, retry_times, timeout_seconds, create_by, create_time, update_by, update_time, remark from vd_recognition
+    </sql>
+
+    <select id="selectRecognitionList" parameterType="Recognition" resultMap="RecognitionResult">
+        <include refid="selectRecognitionVo"/>
+        <where>  
+            <if test="cabinetType != null  and cabinetType != ''"> and cabinet_type = #{cabinetType}</if>
+        </where>
+    </select>
+    
+    <select id="selectRecognitionByRecognitionId" parameterType="Long" resultMap="RecognitionResult">
+        <include refid="selectRecognitionVo"/>
+        where recognition_id = #{recognitionId}
+    </select>
+
+    <insert id="insertRecognition" parameterType="Recognition" useGeneratedKeys="true" keyProperty="recognitionId">
+        insert into vd_recognition
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="cabinetType != null and cabinetType != ''">cabinet_type,</if>
+            <if test="minConfidence != null">min_confidence,</if>
+            <if test="overlapThreshold != null">overlap_threshold,</if>
+            <if test="minBoxSize != null">min_box_size,</if>
+            <if test="maxBoxCount != null">max_box_count,</if>
+            <if test="brightnessMin != null">brightness_min,</if>
+            <if test="brightnessMax != null">brightness_max,</if>
+            <if test="blurThreshold != null">blur_threshold,</if>
+            <if test="tiltMax != null">tilt_max,</if>
+            <if test="fillWarnRate != null">fill_warn_rate,</if>
+            <if test="fillAlertRate != null">fill_alert_rate,</if>
+            <if test="misplaceTolerance != null">misplace_tolerance,</if>
+            <if test="reviewBelow != null">review_below,</if>
+            <if test="captureInterval != null">capture_interval,</if>
+            <if test="retryTimes != null">retry_times,</if>
+            <if test="timeoutSeconds != null">timeout_seconds,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="cabinetType != null and cabinetType != ''">#{cabinetType},</if>
+            <if test="minConfidence != null">#{minConfidence},</if>
+            <if test="overlapThreshold != null">#{overlapThreshold},</if>
+            <if test="minBoxSize != null">#{minBoxSize},</if>
+            <if test="maxBoxCount != null">#{maxBoxCount},</if>
+            <if test="brightnessMin != null">#{brightnessMin},</if>
+            <if test="brightnessMax != null">#{brightnessMax},</if>
+            <if test="blurThreshold != null">#{blurThreshold},</if>
+            <if test="tiltMax != null">#{tiltMax},</if>
+            <if test="fillWarnRate != null">#{fillWarnRate},</if>
+            <if test="fillAlertRate != null">#{fillAlertRate},</if>
+            <if test="misplaceTolerance != null">#{misplaceTolerance},</if>
+            <if test="reviewBelow != null">#{reviewBelow},</if>
+            <if test="captureInterval != null">#{captureInterval},</if>
+            <if test="retryTimes != null">#{retryTimes},</if>
+            <if test="timeoutSeconds != null">#{timeoutSeconds},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateRecognition" parameterType="Recognition">
+        update vd_recognition
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="cabinetType != null and cabinetType != ''">cabinet_type = #{cabinetType},</if>
+            <if test="minConfidence != null">min_confidence = #{minConfidence},</if>
+            <if test="overlapThreshold != null">overlap_threshold = #{overlapThreshold},</if>
+            <if test="minBoxSize != null">min_box_size = #{minBoxSize},</if>
+            <if test="maxBoxCount != null">max_box_count = #{maxBoxCount},</if>
+            <if test="brightnessMin != null">brightness_min = #{brightnessMin},</if>
+            <if test="brightnessMax != null">brightness_max = #{brightnessMax},</if>
+            <if test="blurThreshold != null">blur_threshold = #{blurThreshold},</if>
+            <if test="tiltMax != null">tilt_max = #{tiltMax},</if>
+            <if test="fillWarnRate != null">fill_warn_rate = #{fillWarnRate},</if>
+            <if test="fillAlertRate != null">fill_alert_rate = #{fillAlertRate},</if>
+            <if test="misplaceTolerance != null">misplace_tolerance = #{misplaceTolerance},</if>
+            <if test="reviewBelow != null">review_below = #{reviewBelow},</if>
+            <if test="captureInterval != null">capture_interval = #{captureInterval},</if>
+            <if test="retryTimes != null">retry_times = #{retryTimes},</if>
+            <if test="timeoutSeconds != null">timeout_seconds = #{timeoutSeconds},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where recognition_id = #{recognitionId}
+    </update>
+
+    <delete id="deleteRecognitionByRecognitionId" parameterType="Long">
+        delete from vd_recognition where recognition_id = #{recognitionId}
+    </delete>
+
+    <delete id="deleteRecognitionByRecognitionIds" parameterType="String">
+        delete from vd_recognition where recognition_id in 
+        <foreach item="recognitionId" collection="array" open="(" separator="," close=")">
+            #{recognitionId}
+        </foreach>
+    </delete>
+</mapper>
