@@ -44,7 +44,7 @@ docker compose down -v && docker compose up -d --build --wait
 
 ## 接口文档
 
-`/v3/api-docs/vending`（业务）与 `/v3/api-docs/system`（系统管理），供 `hotshoe-codegen` 读取。
+`/v3/api-docs/vending`（业务）与 `/v3/api-docs/system`（系统管理），供 `hotshoe-codegen` 读取。字段说明来自实体类上的 Java 注释（therapi-runtime-javadoc），不用另写 `@Schema`。
 
 ## 开发
 

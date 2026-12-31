@@ -108,6 +108,9 @@ check("ry 不能新增售货柜", call("POST", "/vending/cabinet", member, cabin
 check("未登录不能读取列表", listed("/vending/cabinet", None).get("code") == 401)
 docs = call("GET", "/v3/api-docs/vending")
 check("接口文档", "/vending/cabinet/list" in docs.get("paths", {}), str(docs)[:200])
+fields = docs.get("components", {}).get("schemas", {}).get("Cabinet", {}).get("properties", {})
+labels = [fields.get(name, {}).get("description") for name in ("cabinetName", "createTime")]
+check("接口文档带有 Java 注释", labels == ["柜机名称", "创建时间"], labels)
 for path in ("/druid/login.html", "/druid/index.html", "/swagger-ui/index.html"):
     status, raw = request("GET", path)
     check(f"{path} 已关闭", status == 404 or b'"code":4' in raw or b'"code":5' in raw, f"{status} {raw[:80]}")
