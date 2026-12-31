@@ -55,7 +55,7 @@ def login(user, password):
         return {"msg": "验证码没有开启"}
     answer = subprocess.run(
         ["docker", "compose", "exec", "-T", "redis", "redis-cli", "get", "captcha_codes:" + captcha["uuid"]],
-        cwd=ROOT, capture_output=True, text=True, check=True,
+        cwd=ROOT, stdin=subprocess.DEVNULL, capture_output=True, text=True, check=True,
     ).stdout.strip().strip('"')
     return call("POST", "/login", body={"username": user, "password": password, "code": answer, "uuid": captcha["uuid"]})
 
