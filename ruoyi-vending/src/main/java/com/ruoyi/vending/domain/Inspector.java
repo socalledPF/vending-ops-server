@@ -8,6 +8,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.ruoyi.common.annotation.Excel;
+import com.ruoyi.common.annotation.Excel.Type;
 import com.ruoyi.common.core.domain.BaseEntity;
 
 /**
@@ -39,8 +40,8 @@ public class Inspector extends BaseEntity
     @Excel(name = "负责片区")
     private String areaName;
 
-    /** 照片 */
-    @Excel(name = "照片")
+    /** 照片，只导出：表格里填不了照片，导入时空着的单元格会清掉已有的 */
+    @Excel(name = "照片", type = Type.EXPORT)
     private String photoImage;
 
     /** 入职日期 */
