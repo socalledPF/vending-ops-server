@@ -2,11 +2,12 @@
 """对运行中的服务做冒烟检查：python3 scripts/smoke.py [地址，默认 http://127.0.0.1:8080]
 
 验证码不关闭，答案从 Redis 读取，所以只能在运行 docker compose 的机器上执行。
-会新增并删除一台编号为 SMOKE-… 的售货柜，不改动其他数据，也不输出密码。
+会新增并删除一台编号为 SMOKE-… 的售货柜和一个没有角色的账号 smoke…，不改动其他数据，也不输出密码。
 接口文档的核对见 check_docs.py。
 """
 import json
 import os
+import secrets
 import subprocess
 import sys
 import time
@@ -110,7 +111,19 @@ member = member.get("token")
 routers = json.dumps(call("GET", "/getRouters", member), ensure_ascii=False)
 check("ry 只有部分菜单", "售货柜管理" in routers and "巡检员名单" not in routers)
 check("ry 不能新增售货柜", call("POST", "/vending/cabinet", member, cabinet).get("code") == 403)
-check("ry 不能查看数据监控", call("GET", "/monitor/druid/sql", member).get("code") == 403)
+
+# RuoYi 的初始数据给 ry 分配了全部系统菜单，所以系统接口的权限用没有角色的账号检查。
+guest, password = f"smoke{int(time.time())}", secrets.token_hex(8)
+account = {"userName": guest, "nickName": "冒烟检查", "password": password, "status": "0", "roleIds": [], "postIds": []}
+added = call("POST", "/system/user", admin, account)
+check("新增没有角色的账号", added.get("code") == 200, added.get("msg"))
+token = login(guest, password).get("token")
+check("没有角色的账号可以登录", bool(token))
+for name in ("datasource", "sql", "uri"):
+    denied = call("GET", f"/monitor/druid/{name}", token).get("code")
+    check(f"没有权限不能查看数据监控 {name}", denied == 403, denied)
+rows = listed("/system/user", admin, userName=guest).get("rows", [])
+check("删除没有角色的账号", len(rows) == 1 and call("DELETE", f"/system/user/{rows[0]['userId']}", admin).get("code") == 200)
 
 check("未登录不能读取列表", listed("/vending/cabinet", None).get("code") == 401)
 docs = {group: call("GET", f"/v3/api-docs/{group}") for group in GROUPS}
