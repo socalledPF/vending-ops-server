@@ -40,8 +40,6 @@ export default defineConfig(({ mode }) => {
         '/dev-api': {
           target: API_TARGET,
           changeOrigin: true,
-          // 云端使用自签名证书
-          secure: false,
           // 复用连接：离服务器远时，每次重新连接要多花几秒
           agent: new Agent({ keepAlive: true, timeout: 60_000 }),
           rewrite: (path) => path.replace(/^\/dev-api/, '')
@@ -52,7 +50,9 @@ export default defineConfig(({ mode }) => {
 })
 ```
 
-后端允许跨域，也可以不经代理直接请求；云端的自签名证书需要先在浏览器里打开一次接口地址并信任。
+后端允许跨域，也可以不经代理直接请求。
+
+云端用域名访问，证书受信任，不需要额外设置。自己部署并用 IP 访问时是自签名证书：代理要加 `secure: false`，直接请求则要先在浏览器里打开一次接口地址并信任。
 
 CI 里启动一套独立的后端：
 
