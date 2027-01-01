@@ -23,7 +23,7 @@ import com.ruoyi.common.utils.poi.ExcelUtil;
 import com.ruoyi.common.core.page.TableDataInfo;
 
 /**
- * 陈列照片Controller
+ * 陈列照片
  * 
  * @author vending-ops
  * @date 2026-12-31
@@ -37,6 +37,7 @@ public class PhotoController extends BaseController
 
     /**
      * 查询陈列照片列表
+     * <p>没有指定排序时按拍摄时间从新到旧。照片只由演示数据产生，没有新增和删除的接口。
      */
     @PreAuthorize("@ss.hasPermi('vending:photo:list')")
     @GetMapping("/list")
@@ -49,6 +50,7 @@ public class PhotoController extends BaseController
 
     /**
      * 导出陈列照片列表
+     * <p>导出符合条件的全部记录，不分页。
      */
     @PreAuthorize("@ss.hasPermi('vending:photo:export')")
     @Log(title = "陈列照片", businessType = BusinessType.EXPORT)
@@ -72,6 +74,7 @@ public class PhotoController extends BaseController
 
     /**
      * 审核陈列照片
+     * <p>可以一次审核多张，但必须都是待审核：只要有一张已被审核或不存在，就返回 500 且全部不保存。审核后不能撤回。
      */
     @PreAuthorize("@ss.hasPermi('vending:photo:review')")
     @Log(title = "陈列照片", businessType = BusinessType.UPDATE)

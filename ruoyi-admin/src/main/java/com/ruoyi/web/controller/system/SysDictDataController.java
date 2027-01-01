@@ -40,6 +40,9 @@ public class SysDictDataController extends BaseController
     @Autowired
     private ISysDictTypeService dictTypeService;
 
+    /**
+     * 获取字典数据列表
+     */
     @PreAuthorize("@ss.hasPermi('system:dict:list')")
     @GetMapping("/list")
     public TableDataInfo list(SysDictData dictData)
@@ -49,6 +52,10 @@ public class SysDictDataController extends BaseController
         return getDataTable(list);
     }
 
+    /**
+     * 导出字典数据列表
+     * <p>导出符合条件的全部记录，不分页。
+     */
     @Log(title = "字典数据", businessType = BusinessType.EXPORT)
     @PreAuthorize("@ss.hasPermi('system:dict:export')")
     @PostMapping("/export")
@@ -71,6 +78,7 @@ public class SysDictDataController extends BaseController
 
     /**
      * 根据字典类型查询字典数据信息
+     * <p>只返回状态为正常的数据，按 dictSort 排序；类型不存在时返回空数组。前端的下拉与标签用这个接口。
      */
     @GetMapping(value = "/type/{dictType}")
     public AjaxResult dictType(@PathVariable String dictType)
@@ -84,7 +92,7 @@ public class SysDictDataController extends BaseController
     }
 
     /**
-     * 新增字典类型
+     * 新增字典数据
      */
     @PreAuthorize("@ss.hasPermi('system:dict:add')")
     @Log(title = "字典数据", businessType = BusinessType.INSERT)
@@ -96,7 +104,7 @@ public class SysDictDataController extends BaseController
     }
 
     /**
-     * 修改保存字典类型
+     * 修改字典数据
      */
     @PreAuthorize("@ss.hasPermi('system:dict:edit')")
     @Log(title = "字典数据", businessType = BusinessType.UPDATE)
@@ -108,7 +116,7 @@ public class SysDictDataController extends BaseController
     }
 
     /**
-     * 删除字典类型
+     * 删除字典数据
      */
     @PreAuthorize("@ss.hasPermi('system:dict:remove')")
     @Log(title = "字典类型", businessType = BusinessType.DELETE)

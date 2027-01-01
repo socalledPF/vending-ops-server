@@ -46,6 +46,10 @@ public class SysConfigController extends BaseController
         return getDataTable(list);
     }
 
+    /**
+     * 导出参数配置列表
+     * <p>导出符合条件的全部记录，不分页。
+     */
     @Log(title = "参数管理", businessType = BusinessType.EXPORT)
     @PreAuthorize("@ss.hasPermi('system:config:export')")
     @PostMapping("/export")
@@ -68,6 +72,7 @@ public class SysConfigController extends BaseController
 
     /**
      * 根据参数键名查询参数值
+     * <p>参数值在 msg 里，不在 data 里；键名不存在时 msg 为空字符串。
      */
     @GetMapping(value = "/configKey/{configKey}")
     public AjaxResult getConfigKey(@PathVariable String configKey)

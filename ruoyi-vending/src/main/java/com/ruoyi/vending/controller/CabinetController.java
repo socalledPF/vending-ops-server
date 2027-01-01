@@ -24,7 +24,7 @@ import com.ruoyi.common.utils.poi.ExcelUtil;
 import com.ruoyi.common.core.page.TableDataInfo;
 
 /**
- * 售货柜Controller
+ * 售货柜
  * 
  * @author vending-ops
  * @date 2026-12-31
@@ -50,6 +50,7 @@ public class CabinetController extends BaseController
 
     /**
      * 导出售货柜列表
+     * <p>导出符合条件的全部记录，不分页。
      */
     @PreAuthorize("@ss.hasPermi('vending:cabinet:export')")
     @Log(title = "售货柜", businessType = BusinessType.EXPORT)
@@ -63,6 +64,8 @@ public class CabinetController extends BaseController
 
     /**
      * 导入售货柜
+     * <p>逐行校验并保存：合格的行会存下来，有任何一行失败时 code 为 500。msg 是用 HTML 换行标签分隔的明细，列出失败的行与原因。
+     * <p>按柜机编号判断记录是否已存在。
      */
     @PreAuthorize("@ss.hasPermi('vending:cabinet:import')")
     @Log(title = "售货柜", businessType = BusinessType.IMPORT)
@@ -96,6 +99,7 @@ public class CabinetController extends BaseController
 
     /**
      * 新增售货柜
+     * <p>柜机编号不能重复。
      */
     @PreAuthorize("@ss.hasPermi('vending:cabinet:add')")
     @Log(title = "售货柜", businessType = BusinessType.INSERT)
@@ -112,6 +116,7 @@ public class CabinetController extends BaseController
 
     /**
      * 修改售货柜
+     * <p>柜机编号不能重复。值为 null 或没有传的字段保持原样：文本可以传空字符串清空，日期不能清空。
      */
     @PreAuthorize("@ss.hasPermi('vending:cabinet:edit')")
     @Log(title = "售货柜", businessType = BusinessType.UPDATE)
@@ -128,6 +133,7 @@ public class CabinetController extends BaseController
 
     /**
      * 删除售货柜
+     * <p>直接删除，不能恢复。一条也没有删掉时返回 500。
      */
     @PreAuthorize("@ss.hasPermi('vending:cabinet:remove')")
     @Log(title = "售货柜", businessType = BusinessType.DELETE)

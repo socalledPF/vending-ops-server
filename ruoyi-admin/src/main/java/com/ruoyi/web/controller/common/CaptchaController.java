@@ -41,6 +41,7 @@ public class CaptchaController
     private ISysConfigService configService;
     /**
      * 生成验证码
+     * <p>一道算术题的图片，2 分钟内有效。
      */
     @GetMapping("/captchaImage")
     public AjaxResult getCode(HttpServletResponse response) throws IOException

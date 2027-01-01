@@ -48,7 +48,9 @@ public class SysLoginController
     private ISysConfigService configService;
 
     /**
-     * 登录方法
+     * 登录
+     * <p>先取验证码，再把它的 uuid 与答案一起提交。同一个验证码只能用一次。
+     * <p>令牌 30 分钟有效，使用中会自动延长。连续输错 5 次密码，账号锁定 10 分钟。
      * 
      * @param loginBody 登录信息
      * @return 结果
@@ -65,7 +67,7 @@ public class SysLoginController
     }
 
     /**
-     * 获取用户信息
+     * 获取当前用户的信息、角色与权限
      * 
      * @return 用户信息
      */
@@ -93,7 +95,8 @@ public class SysLoginController
     }
 
     /**
-     * 获取路由信息
+     * 获取当前用户的菜单
+     * <p>树形结构，component 是前端页面的路径，hidden 为 true 的不显示在菜单里。
      * 
      * @return 路由信息
      */

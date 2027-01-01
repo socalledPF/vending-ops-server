@@ -8,7 +8,9 @@
 | --- | --- |
 | `ruoyi-vending/` | 售货柜、陈列照片、识别参数、巡检员四组接口，以及启动时替换默认密码的 `InitialPasswordGuard` |
 | `sql/vending.sql` | 业务表、字典、菜单、普通角色的权限与演示数据 |
-| `application-prod.yml` | 部署配置：密码只从环境变量读取，关闭 Druid 控制台与 Swagger 页面 |
+| `application-prod.yml` | 部署配置：密码只从环境变量读取，关闭 Druid 控制台与 Swagger 页面，接口文档分为三组 |
+| `SwaggerConfig`、`ApiDocCustomizer` | 接口文档的标题与登录方式，以及查询条件、返回内容、所需权限 |
+| `ruoyi-admin` 的控制器 | 只补充或更正了 Java 注释，供接口文档读取 |
 | `pom.xml`、`ruoyi-admin/pom.xml` | 加入 `ruoyi-vending` 模块 |
 | 移除 | `ruoyi-ui`、`doc`、`bin` 与启动脚本 |
 
@@ -44,7 +46,14 @@ docker compose down -v && docker compose up -d --build --wait
 
 ## 接口文档
 
-`/v3/api-docs/vending`（业务）与 `/v3/api-docs/system`（系统管理），供 `hotshoe-codegen` 读取。字段说明来自实体类上的 Java 注释（therapi-runtime-javadoc），不用另写 `@Schema`。
+**[接口使用说明](docs/api.md)**：怎样连接与登录、返回格式、业务规则、可以验证的场景，以及多个项目共用时的约定。
+
+OpenAPI 文档供代码生成与调试工具读取：`/v3/api-docs/common`（登录与文件）、`/v3/api-docs/vending`（业务）、`/v3/api-docs/system`（系统管理）。
+
+修改接口时：
+
+- 标题与说明写在控制器和实体类的 Java 注释里（therapi-runtime-javadoc 读取），`<p>` 之前是标题，之后是补充说明。不用另写 `@Operation` 或 `@Schema`。
+- 查询条件与返回的字段写在 `ApiDocCustomizer` 的表里。`scripts/check_docs.py` 会用真实请求核对，漏写或写错时 CI 失败。
 
 ## 开发
 

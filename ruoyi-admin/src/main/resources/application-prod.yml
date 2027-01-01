@@ -33,11 +33,15 @@ spring:
       host: ${REDIS_HOST:redis}
       password: ${REDIS_PASSWORD}
 
-# 前端的 hotshoe-codegen 读取 /v3/api-docs/vending；接口页面不需要
+# 接口文档的地址是 /v3/api-docs/{group}，不需要登录；页面关闭，用法见 docs/api.md
 springdoc:
   swagger-ui:
     enabled: false
   group-configs:
+    - group: common
+      display-name: 登录与文件
+      paths-to-match: /login,/captchaImage,/getInfo,/getRouters,/common/**
+      packages-to-scan: com.ruoyi.web.controller.common,com.ruoyi.web.controller.system
     - group: vending
       display-name: 售货柜运营
       paths-to-match: '/vending/**'

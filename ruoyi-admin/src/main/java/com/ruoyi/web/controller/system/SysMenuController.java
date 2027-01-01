@@ -36,6 +36,7 @@ public class SysMenuController extends BaseController
 
     /**
      * 获取菜单列表
+     * <p>返回平铺的数组，用 parentId 关联上级，不分页。
      */
     @PreAuthorize("@ss.hasPermi('system:menu:list')")
     @GetMapping("/list")
@@ -67,6 +68,7 @@ public class SysMenuController extends BaseController
 
     /**
      * 加载对应角色菜单列表树
+     * <p>角色的 menuCheckStrictly 为 true 时，checkedKeys 不包含上级菜单。
      */
     @GetMapping(value = "/roleMenuTreeselect/{roleId}")
     public AjaxResult roleMenuTreeselect(@PathVariable("roleId") Long roleId)
@@ -146,6 +148,7 @@ public class SysMenuController extends BaseController
 
     /**
      * 删除菜单
+     * <p>有下级菜单或已分配给角色时不能删除，code 为 601。
      */
     @PreAuthorize("@ss.hasPermi('system:menu:remove')")
     @Log(title = "菜单管理", businessType = BusinessType.DELETE)

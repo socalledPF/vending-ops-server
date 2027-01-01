@@ -18,7 +18,7 @@ import com.ruoyi.vending.service.IRecognitionService;
 import com.ruoyi.common.core.page.TableDataInfo;
 
 /**
- * 识别参数Controller
+ * 识别参数
  * 
  * @author vending-ops
  * @date 2026-12-31
@@ -32,6 +32,7 @@ public class RecognitionController extends BaseController
 
     /**
      * 查询识别参数列表
+     * <p>每种柜机类型固定一条，没有新增和删除的接口。
      */
     @PreAuthorize("@ss.hasPermi('vending:recognition:list')")
     @GetMapping("/list")
@@ -56,6 +57,7 @@ public class RecognitionController extends BaseController
 
     /**
      * 修改识别参数
+     * <p>后端不校验数值范围，也不检查上限是否大于下限。值为 null 或没有传的字段保持原样。
      */
     @PreAuthorize("@ss.hasPermi('vending:recognition:edit')")
     @Log(title = "识别参数", businessType = BusinessType.UPDATE)

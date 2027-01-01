@@ -37,7 +37,8 @@ public class CommonController
     private static final String FILE_DELIMITER = ",";
 
     /**
-     * 通用下载请求
+     * 下载导出时生成的文件
+     * <p>现有的导出接口都直接返回文件，用不到这个接口。
      * 
      * @param fileName 文件名称
      * @param delete 是否删除
@@ -69,7 +70,9 @@ public class CommonController
     }
 
     /**
-     * 通用上传请求（单个）
+     * 上传一个文件
+     * <p>文件名不超过 100 个字符；支持常见的图片、Office 文档、txt、html、压缩包、mp4、avi、rmvb 与 pdf。
+     * <p>没有删除文件的接口。通过 GET 加上返回的 fileName 访问，不需要登录。
      */
     @PostMapping("/upload")
     public AjaxResult uploadFile(MultipartFile file) throws Exception
@@ -95,7 +98,8 @@ public class CommonController
     }
 
     /**
-     * 通用上传请求（多个）
+     * 上传多个文件
+     * <p>限制与上传一个文件相同，其中一个失败时整体返回 500。
      */
     @PostMapping("/uploads")
     public AjaxResult uploadFiles(List<MultipartFile> files) throws Exception
@@ -132,7 +136,7 @@ public class CommonController
     }
 
     /**
-     * 本地资源通用下载
+     * 以附件形式下载上传过的文件
      */
     @GetMapping("/download/resource")
     public void resourceDownload(String resource, HttpServletRequest request, HttpServletResponse response)

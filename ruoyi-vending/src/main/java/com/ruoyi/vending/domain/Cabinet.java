@@ -1,11 +1,12 @@
 package com.ruoyi.vending.domain;
 
 import java.util.Date;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
-import org.hibernate.validator.constraints.Range;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
@@ -145,7 +146,8 @@ public class Cabinet extends BaseEntity
     }
 
     @NotNull(message = "货道数不能为空")
-    @Range(min = 1, max = 200, message = "货道数应在1到200之间")
+    @Min(value = 1, message = "货道数应在1到200之间")
+    @Max(value = 200, message = "货道数应在1到200之间")
     public Long getSlotCount() 
     {
         return slotCount;

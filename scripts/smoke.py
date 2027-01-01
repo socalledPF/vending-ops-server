@@ -3,6 +3,7 @@
 
 验证码不关闭，答案从 Redis 读取，所以只能在运行 docker compose 的机器上执行。
 会新增并删除一台编号为 SMOKE-… 的售货柜，不改动其他数据，也不输出密码。
+接口文档的核对见 check_docs.py。
 """
 import json
 import os
@@ -12,6 +13,8 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+
+from check_docs import GROUPS, check_docs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8080").rstrip("/")
@@ -106,9 +109,12 @@ check("ry 只有部分菜单", "售货柜管理" in routers and "巡检员名单
 check("ry 不能新增售货柜", call("POST", "/vending/cabinet", member, cabinet).get("code") == 403)
 
 check("未登录不能读取列表", listed("/vending/cabinet", None).get("code") == 401)
-docs = call("GET", "/v3/api-docs/vending")
-check("接口文档", "/vending/cabinet/list" in docs.get("paths", {}), str(docs)[:200])
-fields = docs.get("components", {}).get("schemas", {}).get("Cabinet", {}).get("properties", {})
+docs = {group: call("GET", f"/v3/api-docs/{group}") for group in GROUPS}
+missing = [group for group in GROUPS if not docs[group].get("paths")]
+check("接口文档", not missing, missing)
+problems = ["没有取到文档"] if missing else check_docs(docs, call, admin)
+check("接口文档与实际返回一致", not problems, "".join("\n      " + problem for problem in problems))
+fields = docs["vending"].get("components", {}).get("schemas", {}).get("Cabinet", {}).get("properties", {})
 labels = [fields.get(name, {}).get("description") for name in ("cabinetName", "createTime")]
 check("接口文档带有 Java 注释", labels == ["柜机名称", "创建时间"], labels)
 for path in ("/druid/login.html", "/druid/index.html", "/swagger-ui/index.html"):

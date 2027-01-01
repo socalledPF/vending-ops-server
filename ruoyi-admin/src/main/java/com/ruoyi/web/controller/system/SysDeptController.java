@@ -37,6 +37,7 @@ public class SysDeptController extends BaseController
 
     /**
      * 获取部门列表
+     * <p>返回平铺的数组，用 parentId 关联上级，不分页。
      */
     @PreAuthorize("@ss.hasPermi('system:dept:list')")
     @GetMapping("/list")
@@ -127,6 +128,7 @@ public class SysDeptController extends BaseController
 
     /**
      * 删除部门
+     * <p>有下级部门或有用户时不能删除，code 为 601。
      */
     @PreAuthorize("@ss.hasPermi('system:dept:remove')")
     @Log(title = "部门管理", businessType = BusinessType.DELETE)

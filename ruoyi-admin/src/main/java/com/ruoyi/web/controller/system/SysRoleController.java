@@ -55,6 +55,9 @@ public class SysRoleController extends BaseController
     @Autowired
     private ISysDeptService deptService;
 
+    /**
+     * 获取角色列表
+     */
     @PreAuthorize("@ss.hasPermi('system:role:list')")
     @GetMapping("/list")
     public TableDataInfo list(SysRole role)
@@ -64,6 +67,10 @@ public class SysRoleController extends BaseController
         return getDataTable(list);
     }
 
+    /**
+     * 导出角色列表
+     * <p>导出符合条件的全部记录，不分页。
+     */
     @Log(title = "角色管理", businessType = BusinessType.EXPORT)
     @PreAuthorize("@ss.hasPermi('system:role:export')")
     @PostMapping("/export")
@@ -87,6 +94,7 @@ public class SysRoleController extends BaseController
 
     /**
      * 新增角色
+     * <p>menuIds 必须传，可以是空数组。
      */
     @PreAuthorize("@ss.hasPermi('system:role:add')")
     @Log(title = "角色管理", businessType = BusinessType.INSERT)
@@ -107,7 +115,8 @@ public class SysRoleController extends BaseController
     }
 
     /**
-     * 修改保存角色
+     * 修改角色
+     * <p>menuIds 会整体替换且必须传，可以是空数组。menuCheckStrictly 与 deptCheckStrictly 不传等于 false，修改前应取详情里的值一起提交。
      */
     @PreAuthorize("@ss.hasPermi('system:role:edit')")
     @Log(title = "角色管理", businessType = BusinessType.UPDATE)
@@ -142,7 +151,8 @@ public class SysRoleController extends BaseController
     }
 
     /**
-     * 修改保存数据权限
+     * 修改角色的数据权限
+     * <p>需要 roleId、dataScope、deptCheckStrictly；dataScope 为 2（自定义）时用 deptIds 指定部门。
      */
     @PreAuthorize("@ss.hasPermi('system:role:edit')")
     @Log(title = "角色管理", businessType = BusinessType.UPDATE)
@@ -156,6 +166,7 @@ public class SysRoleController extends BaseController
 
     /**
      * 状态修改
+     * <p>只需要 roleId 与 status。
      */
     @PreAuthorize("@ss.hasPermi('system:role:edit')")
     @Log(title = "角色管理", businessType = BusinessType.UPDATE)
@@ -226,6 +237,7 @@ public class SysRoleController extends BaseController
 
     /**
      * 批量取消授权用户
+     * <p>参数放在地址里，不是请求体。
      */
     @PreAuthorize("@ss.hasPermi('system:role:edit')")
     @Log(title = "角色管理", businessType = BusinessType.GRANT)
@@ -237,6 +249,7 @@ public class SysRoleController extends BaseController
 
     /**
      * 批量选择用户授权
+     * <p>参数放在地址里，不是请求体。
      */
     @PreAuthorize("@ss.hasPermi('system:role:edit')")
     @Log(title = "角色管理", businessType = BusinessType.GRANT)

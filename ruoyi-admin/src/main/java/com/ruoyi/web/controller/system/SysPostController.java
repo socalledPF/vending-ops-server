@@ -46,6 +46,10 @@ public class SysPostController extends BaseController
         return getDataTable(list);
     }
     
+    /**
+     * 导出岗位列表
+     * <p>导出符合条件的全部记录，不分页。
+     */
     @Log(title = "岗位管理", businessType = BusinessType.EXPORT)
     @PreAuthorize("@ss.hasPermi('system:post:export')")
     @PostMapping("/export")

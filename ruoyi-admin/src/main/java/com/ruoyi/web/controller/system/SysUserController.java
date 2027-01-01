@@ -65,6 +65,10 @@ public class SysUserController extends BaseController
         return getDataTable(list);
     }
 
+    /**
+     * 导出用户列表
+     * <p>导出符合条件的全部记录，不分页。
+     */
     @Log(title = "用户管理", businessType = BusinessType.EXPORT)
     @PreAuthorize("@ss.hasPermi('system:user:export')")
     @PostMapping("/export")
@@ -75,6 +79,11 @@ public class SysUserController extends BaseController
         util.exportExcel(response, list, "用户数据");
     }
 
+    /**
+     * 导入用户
+     * <p>逐行校验并保存：合格的行会存下来，有任何一行失败时 code 为 500。msg 是用 HTML 换行标签分隔的明细。
+     * <p>按登录名称判断用户是否已存在。新用户使用系统参数 sys.user.initPassword 里的初始密码。
+     */
     @Log(title = "用户管理", businessType = BusinessType.IMPORT)
     @PreAuthorize("@ss.hasPermi('system:user:import')")
     @PostMapping("/importData")
@@ -87,6 +96,9 @@ public class SysUserController extends BaseController
         return success(message);
     }
 
+    /**
+     * 下载用户导入模板
+     */
     @PostMapping("/importTemplate")
     public void importTemplate(HttpServletResponse response)
     {
@@ -96,6 +108,7 @@ public class SysUserController extends BaseController
 
     /**
      * 根据用户编号获取详细信息
+     * <p>路径里不带用户ID（/system/user/）时只返回可选的岗位和角色，用于新增。
      */
     @PreAuthorize("@ss.hasPermi('system:user:query')")
     @GetMapping(value = { "/", "/{userId}" })
@@ -118,6 +131,7 @@ public class SysUserController extends BaseController
 
     /**
      * 新增用户
+     * <p>必须传 password，加密后保存。
      */
     @PreAuthorize("@ss.hasPermi('system:user:add')")
     @Log(title = "用户管理", businessType = BusinessType.INSERT)
@@ -145,6 +159,7 @@ public class SysUserController extends BaseController
 
     /**
      * 修改用户
+     * <p>postIds 与 roleIds 会整体替换，不传等于清空。不要传 password，它会不经加密直接保存，修改密码用 resetPwd。
      */
     @PreAuthorize("@ss.hasPermi('system:user:edit')")
     @Log(title = "用户管理", businessType = BusinessType.UPDATE)
@@ -188,6 +203,7 @@ public class SysUserController extends BaseController
 
     /**
      * 重置密码
+     * <p>只需要 userId 与 password。
      */
     @PreAuthorize("@ss.hasPermi('system:user:resetPwd')")
     @Log(title = "用户管理", businessType = BusinessType.UPDATE)
@@ -203,6 +219,7 @@ public class SysUserController extends BaseController
 
     /**
      * 状态修改
+     * <p>只需要 userId 与 status。
      */
     @PreAuthorize("@ss.hasPermi('system:user:edit')")
     @Log(title = "用户管理", businessType = BusinessType.UPDATE)
@@ -232,6 +249,7 @@ public class SysUserController extends BaseController
 
     /**
      * 用户授权角色
+     * <p>整体替换用户的角色。参数放在地址里，不是请求体。
      */
     @PreAuthorize("@ss.hasPermi('system:user:edit')")
     @Log(title = "用户管理", businessType = BusinessType.GRANT)

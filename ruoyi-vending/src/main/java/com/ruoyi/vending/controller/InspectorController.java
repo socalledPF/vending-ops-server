@@ -24,7 +24,7 @@ import com.ruoyi.common.utils.poi.ExcelUtil;
 import com.ruoyi.common.core.page.TableDataInfo;
 
 /**
- * 巡检员Controller
+ * 巡检员
  * 
  * @author vending-ops
  * @date 2026-12-31
@@ -50,6 +50,7 @@ public class InspectorController extends BaseController
 
     /**
      * 导出巡检员列表
+     * <p>导出符合条件的全部记录，不分页。
      */
     @PreAuthorize("@ss.hasPermi('vending:inspector:export')")
     @Log(title = "巡检员", businessType = BusinessType.EXPORT)
@@ -63,6 +64,8 @@ public class InspectorController extends BaseController
 
     /**
      * 导入巡检员
+     * <p>逐行校验并保存：合格的行会存下来，有任何一行失败时 code 为 500。msg 是用 HTML 换行标签分隔的明细，列出失败的行与原因。
+     * <p>按工号判断记录是否已存在。照片只能导出，不能导入。
      */
     @PreAuthorize("@ss.hasPermi('vending:inspector:import')")
     @Log(title = "巡检员", businessType = BusinessType.IMPORT)
@@ -96,6 +99,7 @@ public class InspectorController extends BaseController
 
     /**
      * 新增巡检员
+     * <p>工号不能重复。
      */
     @PreAuthorize("@ss.hasPermi('vending:inspector:add')")
     @Log(title = "巡检员", businessType = BusinessType.INSERT)
@@ -112,6 +116,7 @@ public class InspectorController extends BaseController
 
     /**
      * 修改巡检员
+     * <p>工号不能重复。值为 null 或没有传的字段保持原样：文本可以传空字符串清空，日期不能清空。
      */
     @PreAuthorize("@ss.hasPermi('vending:inspector:edit')")
     @Log(title = "巡检员", businessType = BusinessType.UPDATE)
@@ -128,6 +133,7 @@ public class InspectorController extends BaseController
 
     /**
      * 删除巡检员
+     * <p>直接删除，不能恢复。一条也没有删掉时返回 500。
      */
     @PreAuthorize("@ss.hasPermi('vending:inspector:remove')")
     @Log(title = "巡检员", businessType = BusinessType.DELETE)

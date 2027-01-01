@@ -56,7 +56,8 @@ public class SysProfileController extends BaseController
     }
 
     /**
-     * 修改用户
+     * 修改个人信息
+     * <p>只修改昵称、邮箱、手机号码和性别，没有传的保持原样。
      */
     @Log(title = "个人信息", businessType = BusinessType.UPDATE)
     @PutMapping
@@ -86,7 +87,7 @@ public class SysProfileController extends BaseController
     }
 
     /**
-     * 重置密码
+     * 修改自己的密码
      */
     @Log(title = "个人信息", businessType = BusinessType.UPDATE)
     @PutMapping("/updatePwd")
@@ -120,6 +121,7 @@ public class SysProfileController extends BaseController
 
     /**
      * 头像上传
+     * <p>只接受图片，原来的头像文件会被删除。
      */
     @Log(title = "用户头像", businessType = BusinessType.UPDATE)
     @PostMapping("/avatar")
