@@ -10,7 +10,8 @@
 | `sql/vending.sql` | 业务表、字典、菜单、普通角色的权限与演示数据 |
 | `application-prod.yml` | 部署配置：密码只从环境变量读取，关闭 Druid 控制台与 Swagger 页面，接口文档分为三组 |
 | `SwaggerConfig`、`ApiDocCustomizer` | 接口文档的标题与登录方式，以及查询条件、返回内容、所需权限 |
-| `ruoyi-admin` 的控制器 | 只补充或更正了 Java 注释，供接口文档读取 |
+| `DruidStatController` | 数据监控页面的接口，受 `monitor:druid:list` 权限控制，代替关闭的 Druid 控制台 |
+| `ruoyi-admin` 的其他控制器 | 只补充或更正了 Java 注释，供接口文档读取 |
 | `pom.xml`、`ruoyi-admin/pom.xml` | 加入 `ruoyi-vending` 模块 |
 | 移除 | `ruoyi-ui`、`doc`、`bin` 与启动脚本 |
 

@@ -99,6 +99,9 @@ bare = call("PUT", "/vending/photo/review", admin, {"photoIds": [1], "reviewStat
 check("驳回必须填写原因", "请填写驳回原因" in str(bare.get("msg")), bare)
 check("导出 Excel", request("POST", "/vending/cabinet/export", admin)[1][:2] == b"PK")
 check("下载导入模板", request("POST", "/vending/inspector/importTemplate", admin)[1][:2] == b"PK")
+for name, field in (("datasource", "MaxActive"), ("sql", "ExecuteCount"), ("uri", "RequestCount")):
+    rows = call("GET", f"/monitor/druid/{name}", admin).get("data") or [{}]
+    check(f"数据监控 {name}", (rows[0].get(field) or 0) > 0, str(rows)[:200])
 check("演示照片可访问", b"<svg" in request("GET", "/profile/demo/shelf-1.svg")[1][:10])
 
 member = login("ry", ENV["VENDING_USER_PASSWORD"])
@@ -107,6 +110,7 @@ member = member.get("token")
 routers = json.dumps(call("GET", "/getRouters", member), ensure_ascii=False)
 check("ry 只有部分菜单", "售货柜管理" in routers and "巡检员名单" not in routers)
 check("ry 不能新增售货柜", call("POST", "/vending/cabinet", member, cabinet).get("code") == 403)
+check("ry 不能查看数据监控", call("GET", "/monitor/druid/sql", member).get("code") == 403)
 
 check("未登录不能读取列表", listed("/vending/cabinet", None).get("code") == 401)
 docs = {group: call("GET", f"/v3/api-docs/{group}") for group in GROUPS}
