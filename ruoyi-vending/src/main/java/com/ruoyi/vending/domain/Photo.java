@@ -34,8 +34,8 @@ public class Photo extends BaseEntity
     private String shelfImage;
 
     /** 拍摄时间 */
-    @JsonFormat(pattern = "yyyy-MM-dd")
-    @Excel(name = "拍摄时间", width = 30, dateFormat = "yyyy-MM-dd")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    @Excel(name = "拍摄时间", width = 30, dateFormat = "yyyy-MM-dd HH:mm:ss")
     private Date shotTime;
 
     /** 识别商品数 */
@@ -63,8 +63,8 @@ public class Photo extends BaseEntity
     private String reviewer;
 
     /** 审核时间 */
-    @JsonFormat(pattern = "yyyy-MM-dd")
-    @Excel(name = "审核时间", width = 30, dateFormat = "yyyy-MM-dd")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    @Excel(name = "审核时间", width = 30, dateFormat = "yyyy-MM-dd HH:mm:ss")
     private Date reviewTime;
 
     public void setPhotoId(Long photoId) 
