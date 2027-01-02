@@ -151,6 +151,8 @@ insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component,
   (20135, '巡检员导入',   2013, 6, '', '', '', '', 1, 0, 'F', '0', '0', 'vending:inspector:import',  '#', 'admin', sysdate(), '');
 
 -- 普通角色（账号 ry）只能看柜机与照片，不能新增、修改、删除、审核：用来检验按钮与接口的权限
+-- RuoYi 的初始数据给了它全部系统菜单，先收回
+delete from sys_role_menu where role_id = 2;
 insert into sys_role_menu (role_id, menu_id) values
   (2, 2000), (2, 2010), (2, 20100), (2, 20104), (2, 2011), (2, 20110);
 

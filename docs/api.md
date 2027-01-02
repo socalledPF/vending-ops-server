@@ -99,7 +99,7 @@ CI 里启动一套独立的后端：
 | 账号 | 权限 |
 | --- | --- |
 | `admin` | 全部，`permissions` 为 `["*:*:*"]` |
-| `ry` | 业务部分只能查看与导出售货柜、查看陈列照片，没有识别参数与巡检员；另有 RuoYi 默认授予的系统管理权限 |
+| `ry` | 只能查看与导出售货柜、查看陈列照片；其他菜单都没有，接口返回 403。`/system/dict/data/type/{dictType}` 等登录后就能用的接口不受影响 |
 
 密码在后端的 `.env` 里：`VENDING_ADMIN_PASSWORD` 与 `VENDING_USER_PASSWORD`。
 
